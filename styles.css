@@ -249,11 +249,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   border-top:1px dashed var(--line);
 }
 .plan-fit b{color:var(--ink-2)}
-.plan-b .badge{
-  color:#fff;
-  background:linear-gradient(135deg,#0E3355,#0A2742);
-  box-shadow:0 6px 14px rgba(7,32,58,.28);
-}
 
 /* ---------- 方案 B 右侧：秒速直播下载 ---------- */
 .plan-b{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
