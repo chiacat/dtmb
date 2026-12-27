@@ -197,8 +197,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   color:#A0803A;
 }
 .ch-wall b{
-  font-size:10px;line-height:1.3;font-weight:600;letter-spacing:.1px;
+  font-size:9.5px;line-height:1.3;font-weight:600;letter-spacing:0;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  width:100%;padding:0 2px;text-align:center;
   overflow:hidden;min-width:0;overflow-wrap:anywhere;
 }
 .note{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.7}
