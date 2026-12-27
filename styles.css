@@ -257,6 +257,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   padding:12px 12px 10px;text-align:center;
 }
 .dl-name{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:.2px}
+.dl-tag{
+  display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;
+  font-size:11.5px;font-weight:700;letter-spacing:.2px;
+  color:#7A5A18;background:#F6E9C6;border:1px solid #E6D2A2;
+}
 .dl-note{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.55}
 .dl-btn{width:100%;margin-top:9px;font-size:13px;padding:9px 12px}
 .dl-qr{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
