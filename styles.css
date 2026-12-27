@@ -168,21 +168,39 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sec-sub{margin-top:12px;color:var(--muted);font-size:14.5px}
 
 /* ---------- 频道 ---------- */
-.ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.ch{
-  background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:14px 14px 12px;display:flex;flex-direction:column;gap:3px;
-  box-shadow:0 4px 14px rgba(11,31,51,.04);
-  transition:transform .2s ease,box-shadow .2s ease;
+.ch-groups{display:grid;gap:12px;align-items:start}
+.ch-group{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:16px 16px 10px;box-shadow:0 4px 16px rgba(11,31,51,.05);
 }
-.ch:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.ch-logo{
-  align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.8px;
-  color:#fff;background:linear-gradient(135deg,#0E3355,#07203A);
-  padding:3px 8px;border-radius:6px;margin-bottom:6px;
+.ch-head{
+  display:flex;align-items:center;gap:9px;
+  padding-bottom:12px;border-bottom:1px dashed var(--line);
 }
-.ch b{font-size:14.5px;font-weight:700}
-.ch i{font-style:normal;font-size:12px;color:var(--muted)}
+.ch-head h3{font-size:15px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:9px}
+.ch-head h3::before{content:"";width:4px;height:15px;border-radius:2px;background:linear-gradient(180deg,var(--gold-2),var(--gold));flex:0 0 auto}
+.ch-head em{
+  margin-left:auto;font-style:normal;font-size:11px;font-weight:700;
+  color:var(--muted);background:#F4F2EB;border-radius:999px;padding:3px 9px;
+  white-space:nowrap;
+}
+.ch-list{margin-top:4px}
+.ch-list li{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 0;border-bottom:1px solid #F2EFE7;
+}
+.ch-list li:last-child{border-bottom:none}
+.ch-list .no{
+  flex:0 0 auto;min-width:34px;text-align:center;
+  font-size:11.5px;font-weight:800;letter-spacing:.3px;
+  color:#A0803A;background:#FAF6EA;border:1px solid #EFE4C9;border-radius:6px;
+  padding:2px 5px;
+}
+.ch-list b{font-size:14px;font-weight:600;letter-spacing:.1px}
+.ch-list i{
+  margin-left:auto;font-style:normal;font-size:11.5px;
+  color:var(--muted);text-align:right;flex:0 0 auto;
+}
 .note{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
 
 /* ---------- 方案对比 ---------- */
@@ -380,7 +398,7 @@ body{padding-bottom:74px}
 
 /* ================= 平板 ================= */
 @media (min-width:600px){
-  .ch-grid{grid-template-columns:repeat(3,1fr)}
+  .ch-groups{grid-template-columns:repeat(2,1fr);gap:14px}
   .steps{grid-template-columns:repeat(2,1fr)}
   .contact-actions{flex-direction:row}
   .contact-actions .btn{width:auto;flex:1}
@@ -405,8 +423,8 @@ body{padding-bottom:74px}
   .lead{font-size:17px}
   .facts{grid-template-columns:repeat(3,minmax(0,180px));gap:36px;max-width:640px}
 
-  .ch-grid{grid-template-columns:repeat(4,1fr);gap:14px}
-  .ch{padding:18px 18px 16px}
+  .ch-groups{grid-template-columns:repeat(4,1fr);gap:14px}
+  .ch-group{padding:18px 18px 12px}
 
   .plans{grid-template-columns:1.08fr .92fr;gap:22px;align-items:stretch}
   .plan{padding:32px 30px 28px;height:100%}
