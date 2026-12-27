@@ -105,6 +105,23 @@ function wireContacts() {
   }
 }
 
+/* ---------- 微信内打开时的下载提示 ---------- */
+function wireDownload() {
+  const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+  const link = document.querySelector(".dl-btn");
+  if (!link) return;
+
+  if (!isWeChat) return;
+
+  const hint = document.querySelector("[data-dl-hint]");
+  if (hint) hint.hidden = false;
+
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    toast("微信里请点右上角「···」，选「在浏览器打开」后再下载");
+  });
+}
+
 /* ---------- 滚动进场 ---------- */
 function wireReveal() {
   const items = document.querySelectorAll(".reveal");
@@ -128,4 +145,5 @@ function wireReveal() {
 
 /* ---------- 启动 ---------- */
 wireContacts();
+wireDownload();
 wireReveal();
