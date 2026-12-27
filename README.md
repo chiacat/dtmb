@@ -12,6 +12,7 @@ index.html      页面结构（主视觉 / 频道 / 方案对比 / 赛马直播 
 styles.css      全部样式（移动优先，含平板与桌面断点）
 app.js          联系方式配置 + WhatsApp/Telegram 链接生成 + 微信复制 + 滚动动画
 assets/img/     配图（hero 天台天线、install 安装调试、racing 赛马直播）
+assets/img/logos/ 五家电视台台标（tvb / hoy76 hoy77 hoy78 / viu / rthk / phx），已去白底、统一高度
 robots.txt      SEO 允许全部抓取
 sitemap.xml     站点地图
 ```
