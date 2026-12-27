@@ -250,6 +250,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .plan-fit b{color:var(--ink-2)}
 
+/* ---------- 方案 B 右侧：秒速直播下载 ---------- */
+.plan-b{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+.dl-box{
+  background:#FFFDF6;border:1px dashed #E2D3AC;border-radius:12px;
+  padding:12px 12px 10px;text-align:center;
+}
+.dl-name{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:.2px}
+.dl-note{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+.dl-btn{width:100%;margin-top:9px;font-size:13px;padding:9px 12px}
+.dl-qr{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.dl-qr img{display:block;width:96px;height:96px;border-radius:6px;background:#fff}
+.dl-qr span{font-size:10.5px;color:var(--muted)}
+@media (min-width:600px){
+  .plan-b{grid-template-columns:minmax(0,1fr) 190px;gap:14px}
+}
+@media (min-width:900px){
+  .plan-b{grid-template-columns:minmax(0,1fr) 172px;gap:12px}
+  .dl-box{padding:10px 10px 8px}
+  .dl-name{font-size:14px}
+  .dl-note{font-size:11px}
+  .dl-btn{font-size:12.5px;padding:8px 10px}
+  .dl-qr img{width:84px;height:84px}
+}
+
 /* ---------- 赛马区 ---------- */
 .racing{
   background:
