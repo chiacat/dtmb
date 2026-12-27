@@ -484,8 +484,8 @@ body{padding-bottom:74px}
   .ch-wall .no{font-size:11px;top:8px;left:10px}
   .ch-wall li{padding:20px 10px 14px;border-radius:16px}
 
-  .plans{grid-template-columns:1.08fr .92fr;gap:16px;align-items:stretch}
-  .plan{padding:26px 24px 22px;height:100%}
+  .plans{grid-template-columns:1.08fr .92fr;gap:16px;align-items:start}
+  .plan{padding:26px 24px 22px;height:auto}
   .plan-desc{min-height:46px}
 
   .racing-inner{grid-template-columns:1fr 1fr;gap:40px;align-items:center}
