@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chiacat.github.io/dtmb/sitemap.xml
