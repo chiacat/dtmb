@@ -5,17 +5,21 @@
    wechat  ：微信号，例如 "dtmb_hk"
    ========================================================== */
 const CONTACT = {
-  whatsapp: "",
-  telegram: "",
-  wechat: "",
+  // 号码就填纯数字（国家码+号码）；用户名就填 @ 后面的名字
+  whatsapp: "soulgun2022",
+  telegram: "catchia008",
+  wechat: "xiaoyi789987789",
 };
 
 const WA_TEXT = "你好，我在深圳，想咨询地面波天线安装，我的位置是：";
 
 /* ---------- 生成 WhatsApp / Telegram 链接 ---------- */
 function waHref() {
-  const num = String(CONTACT.whatsapp || "").replace(/[^\d]/g, "");
-  return num ? `https://wa.me/${num}?text=${encodeURIComponent(WA_TEXT)}` : "";
+  const raw = String(CONTACT.whatsapp || "").replace(/^@/, "").trim();
+  if (!raw) return "";
+  // 纯数字按手机号，其余按 WhatsApp 用户名
+  const id = /^\d{6,}$/.test(raw) ? raw : encodeURIComponent(raw);
+  return `https://wa.me/${id}?text=${encodeURIComponent(WA_TEXT)}`;
 }
 function tgHref() {
   const name = String(CONTACT.telegram || "").replace(/^@/, "").trim();
@@ -97,12 +101,9 @@ function wireContacts() {
     });
   });
 
-  // 已配置微信时，直接把号码显示在联系卡片里
-  const tip = document.querySelector("[data-wechat-tip]");
-  if (tip && CONTACT.wechat) {
-    tip.innerHTML = `微信号：<b>${CONTACT.wechat}</b>`;
-    tip.hidden = false;
-  }
+  document.querySelectorAll("[data-wechat-id]").forEach((el) => {
+    el.textContent = CONTACT.wechat || "—";
+  });
 }
 
 /* ---------- 微信内打开时的下载提示 ---------- */
