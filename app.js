@@ -144,7 +144,35 @@ function wireReveal() {
   items.forEach((el) => io.observe(el));
 }
 
+/* ---------- 台名自适应：长台名自动缩字号，避免被截断 ---------- */
+function fitChannelNames() {
+  document.querySelectorAll(".ch-wall b").forEach((el) => {
+    el.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(el).fontSize) || 10.5;
+    const base = size;
+    let guard = 0;
+    while (el.scrollWidth > el.clientWidth + 1 && size > base - 3 && guard++ < 40) {
+      size -= 0.25;
+      el.style.fontSize = `${size}px`;
+    }
+  });
+}
+
+function wireChannelFit() {
+  fitChannelNames();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitChannelNames);
+  }
+  let timer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(timer);
+    timer = setTimeout(fitChannelNames, 150);
+  });
+  window.addEventListener("load", fitChannelNames);
+}
+
 /* ---------- 启动 ---------- */
 wireContacts();
 wireDownload();
+wireChannelFit();
 wireReveal();
