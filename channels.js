@@ -1,8 +1,8 @@
 /* ==========================================================
-   频道全览页 channels.html
+   頻道全覽頁 channels.html
    ========================================================== */
 const CONTACT = window.DTMB_CONTACT || { whatsapp: "", telegram: "", wechat: "" };
-const WA_TEXT = window.DTMB_WA_TEXT || "你好，我在深圳，想咨询地面波天线安装，我的位置是：";
+const WA_TEXT = window.DTMB_WA_TEXT || "你好，我在深圳，想諮詢地面波天線安裝，我的位置是：";
 
 function waHref() {
   const raw = String(CONTACT.whatsapp || "").trim();
@@ -17,7 +17,7 @@ function tgHref() {
   return name ? `https://t.me/${name}` : "";
 }
 
-/* ---------- 提示浮层 ---------- */
+/* ---------- 提示浮層 ---------- */
 const toastEl = document.getElementById("toast");
 let toastTimer = null;
 function toast(msg) {
@@ -28,26 +28,26 @@ function toast(msg) {
   toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
 }
 
-/* ---------- 微信复制 ---------- */
+/* ---------- 微信複製 ---------- */
 async function copyWechat() {
   const id = String(CONTACT.wechat || "").trim();
-  if (!id) { toast("微信号暂未配置"); return; }
+  if (!id) { toast("微信號暫未配置"); return; }
   try {
     await navigator.clipboard.writeText(id);
-    toast("微信号已复制：" + id);
+    toast("微信號已複製：" + id);
   } catch (e) {
     const ta = document.createElement("textarea");
     ta.value = id;
     ta.style.cssText = "position:fixed;top:-999px;opacity:0";
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand("copy"); toast("微信号已复制：" + id); }
-    catch (err) { toast("请手动记录微信号：" + id); }
+    try { document.execCommand("copy"); toast("微信號已複製：" + id); }
+    catch (err) { toast("請手動記錄微信號：" + id); }
     ta.remove();
   }
 }
 
-/* ---------- 联系方式绑定 ---------- */
+/* ---------- 聯繫方式綁定 ---------- */
 function wireContacts() {
   document.querySelectorAll("[data-contact='whatsapp']").forEach((el) => {
     const href = waHref();
@@ -59,7 +59,7 @@ function wireContacts() {
   });
   document.querySelectorAll("[data-wechat-id]").forEach((el) => {
     if (el.tagName === "B") { el.textContent = CONTACT.wechat || "—"; }
-    else { el.textContent = CONTACT.wechat ? "微信号 " + CONTACT.wechat : "点这里复制微信号"; }
+    else { el.textContent = CONTACT.wechat ? "微信號 " + CONTACT.wechat : "點這裏複製微信號"; }
   });
   document.querySelectorAll("[data-tg-id]").forEach((el) => {
     el.textContent = CONTACT.telegram ? "@" + String(CONTACT.telegram).replace(/^@/, "") : "";
@@ -70,7 +70,7 @@ function wireContacts() {
   });
 }
 
-/* ---------- 微信内打开下载提示 ---------- */
+/* ---------- 微信內打開下載提示 ---------- */
 function wireDownload() {
   const isWx = /MicroMessenger/i.test(navigator.userAgent || "");
   if (!isWx) return;
@@ -78,12 +78,12 @@ function wireDownload() {
   document.querySelectorAll("a[href$='.apk']").forEach((a) => {
     a.addEventListener("click", (e) => {
       e.preventDefault();
-      toast("微信里打不开，点右上角「···」选择在浏览器打开");
+      toast("微信裏打不開，點右上角「···」選擇在瀏覽器打開");
     });
   });
 }
 
-/* ---------- 频道搜索 ---------- */
+/* ---------- 頻道搜索 ---------- */
 function wireSearch() {
   const input = document.getElementById("chSearch");
   const hits = document.getElementById("chHits");
@@ -107,7 +107,7 @@ function wireSearch() {
     });
     if (q) {
       hits.hidden = false;
-      hits.innerHTML = `匹配到 <b>${total}</b> 个频道`;
+      hits.innerHTML = `匹配到 <b>${total}</b> 個頻道`;
       if (empty) empty.hidden = total !== 0;
     } else {
       hits.hidden = true;
@@ -118,7 +118,7 @@ function wireSearch() {
   input.addEventListener("search", run);
 }
 
-/* ---------- 进场 ---------- */
+/* ---------- 進場 ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   wireContacts();
   wireDownload();
