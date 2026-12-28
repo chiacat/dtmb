@@ -1,12 +1,12 @@
 /* ==========================================================
    联系方式配置区 —— 只改这三行即可，改完提交就生效
-   whatsapp：国家码 + 号码，纯数字，例如 "8613800000000"、"85291234567"
+   whatsapp：国家码 + 号码（纯数字，例如 "8613800000000"），或直接填完整链接（如 "https://wa.me/8613510750870?s=p"）
    telegram：用户名，不带 @，例如 "dtmb_hk"
    wechat  ：微信号，例如 "dtmb_hk"
    ========================================================== */
 const CONTACT = {
   // 号码就填纯数字（国家码+号码）；用户名就填 @ 后面的名字
-  whatsapp: "soulgun2022",
+  whatsapp: "https://wa.me/8613510750870?s=p",
   telegram: "catchia008",
   wechat: "xiaoyi789987789",
 };
@@ -15,11 +15,14 @@ const WA_TEXT = "你好，我在深圳，想咨询地面波天线安装，我的
 
 /* ---------- 生成 WhatsApp / Telegram 链接 ---------- */
 function waHref() {
-  const raw = String(CONTACT.whatsapp || "").replace(/^@/, "").trim();
+  const raw = String(CONTACT.whatsapp || "").trim();
   if (!raw) return "";
+  // 直接填完整链接就原样使用（例如带 ?s=p 的推广链接）
+  if (/^https?:\/\//i.test(raw)) return raw;
+  const id = raw.replace(/^@/, "");
   // 纯数字按手机号，其余按 WhatsApp 用户名
-  const id = /^\d{6,}$/.test(raw) ? raw : encodeURIComponent(raw);
-  return `https://wa.me/${id}?text=${encodeURIComponent(WA_TEXT)}`;
+  const target = /^\d{6,}$/.test(id) ? id : encodeURIComponent(id);
+  return `https://wa.me/${target}?text=${encodeURIComponent(WA_TEXT)}`;
 }
 function tgHref() {
   const name = String(CONTACT.telegram || "").replace(/^@/, "").trim();
