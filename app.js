@@ -1,17 +1,9 @@
 /* ==========================================================
-   联系方式配置区 —— 只改这三行即可，改完提交就生效
-   whatsapp：国家码 + 号码（纯数字，例如 "8613800000000"），或直接填完整链接（如 "https://wa.me/8613510750870?s=p"）
-   telegram：用户名，不带 @，例如 "dtmb_hk"
-   wechat  ：微信号，例如 "dtmb_hk"
+   联系方式配置已抽到 config.js（首页与频道页共用）
+   改号码 / 微信号请直接改 config.js，本文件不用动
    ========================================================== */
-const CONTACT = {
-  // 号码就填纯数字（国家码+号码）；用户名就填 @ 后面的名字
-  whatsapp: "https://wa.me/8613510750870?s=p",
-  telegram: "catchia008",
-  wechat: "xiaoyi789987789",
-};
-
-const WA_TEXT = "你好，我在深圳，想咨询地面波天线安装，我的位置是：";
+const CONTACT = window.DTMB_CONTACT || { whatsapp: "", telegram: "", wechat: "" };
+const WA_TEXT = window.DTMB_WA_TEXT || "你好，我在深圳，想咨询地面波天线安装，我的位置是：";
 
 /* ---------- 生成 WhatsApp / Telegram 链接 ---------- */
 function waHref() {
