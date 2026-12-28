@@ -527,3 +527,16 @@ body{padding-bottom:74px}
 .see-ch:hover{filter:brightness(1.04);box-shadow:0 12px 24px rgba(200,162,74,.4)}
 .see-ch:active{transform:translateY(1px)}
 .see-ch-arw{flex:0 0 auto;font-size:17px;font-weight:800}
+
+.racing-net{
+  margin-top:16px;font-size:12.5px;line-height:1.95;color:rgba(255,255,255,.9);
+  letter-spacing:.2px;
+}
+.racing-net b{color:var(--gold-2);font-weight:800;letter-spacing:.5px;white-space:nowrap}
+.racing-net em{font-style:normal;color:rgba(233,211,160,.5);padding:0 1px;white-space:nowrap}
+.racing-net span{white-space:nowrap}
+.racing-net .hl{
+  margin-left:6px;color:#3B2A05;font-weight:800;letter-spacing:.4px;
+  background:linear-gradient(135deg,var(--gold-2),var(--gold));
+  border-radius:999px;padding:2px 9px;
+}
