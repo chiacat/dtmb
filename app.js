@@ -148,12 +148,22 @@ function wireReveal() {
 function fitChannelNames() {
   document.querySelectorAll(".ch-wall b").forEach((el) => {
     el.style.fontSize = "";
+    el.style.transform = "";
+    el.style.transformOrigin = "50% 50%";
     let size = parseFloat(getComputedStyle(el).fontSize) || 10.5;
     const base = size;
     let guard = 0;
+    // 先缩字号，最多缩到基准字号下 3px
     while (el.scrollWidth > el.clientWidth + 1 && size > base - 3 && guard++ < 40) {
       size -= 0.25;
       el.style.fontSize = `${size}px`;
+    }
+    // 字号缩到底还放不下（例如系统把文字整体放大），再整体等比压一下
+    const cw = el.clientWidth;
+    const sw = el.scrollWidth;
+    if (sw > cw + 1 && cw > 0) {
+      const k = Math.max(0.55, (cw - 1) / sw);
+      el.style.transform = `scale(${k}, 1)`;
     }
   });
 }

@@ -173,7 +173,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   position:relative;aspect-ratio:1/1;min-width:0;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   background:var(--card);border:1px solid var(--line);border-radius:12px;
-  padding:16px 4px 6px;box-shadow:0 2px 8px rgba(11,31,51,.04);text-align:center;
+  padding:16px 3px 6px;box-shadow:0 2px 8px rgba(11,31,51,.04);text-align:center;
 }
 .ch-wall li.wide{grid-column:auto}
 .ch-wall .grp{
@@ -198,9 +198,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   color:#A0803A;
 }
 .ch-wall b{
-  font-size:10.5px;line-height:1.25;font-weight:600;letter-spacing:0;
-  display:block;width:100%;padding:0 2px;text-align:center;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  font-size:10.5px;line-height:1.2;font-weight:600;letter-spacing:0;
+  display:block;width:100%;padding:0;text-align:center;
+  white-space:nowrap;min-width:0;
 }
 @media (max-width:399px){
   .ch-wall b{font-size:9px}
@@ -450,6 +450,7 @@ body{padding-bottom:74px}
 }
 
 @media (min-width:600px){
+  .ch-wall b br.br-wide{display:none}
   .ch-wall{grid-template-columns:repeat(5,1fr);gap:9px}
   .ch-wall li{padding:12px 5px 9px;border-radius:14px}
   .ch-wall b{font-size:12px}
