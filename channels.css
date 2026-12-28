@@ -75,6 +75,9 @@
 }
 .dl-card-main h2{margin-top:6px;font-size:clamp(20px,5vw,28px);font-weight:800;letter-spacing:-.4px}
 .dl-card-main p{margin-top:8px;font-size:13px;line-height:1.7;color:var(--muted)}
+.dl-os{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.dl-os li{position:relative;padding-left:17px;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.dl-os li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold);font-weight:800;font-size:12px}
 .dl-card-main .btn{margin-top:14px}
 .dl-card .dl-hint{margin-top:9px;font-size:11.5px;color:var(--gold);background:rgba(200,162,74,.1);border-radius:8px;padding:7px 9px;line-height:1.6}
 .dl-card-qr{
